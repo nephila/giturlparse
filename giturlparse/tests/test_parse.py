@@ -923,7 +923,7 @@ class UrlParseTestCase(unittest.TestCase):
         self.assertTrue(p.valid, "%s is not a valid URL" % url)
         for k, v in expected.items():
             attr_v = getattr(p, k)
-            self.assertEqual(attr_v, v, "[{}] Property '{}' should be '{}' but is '{}'".format(url, k, v, attr_v))
+            self.assertEqual(attr_v, v, f"[{url}] Property '{k}' should be '{v}' but is '{attr_v}'")
 
     def test_valid_urls(self):
         for _test_type, data in VALID_PARSE_URLS:
