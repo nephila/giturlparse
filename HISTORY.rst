@@ -6,6 +6,15 @@ History
 
 .. towncrier release notes start
 
+0.17.0 (2026-12-02)
+===================
+
+Features
+--------
+
+- Drop support for Python < 3.11 (#165)
+
+
 0.16.0 (2026-10-13)
 ===================
 
