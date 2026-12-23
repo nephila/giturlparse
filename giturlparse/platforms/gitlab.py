@@ -24,9 +24,9 @@ class GitLabPlatform(BasePlatform):
         ),
     }
     FORMATS = {
-        "https": r"https://%(domain)s/%(owner)s/%(groups_slash)s%(repo)s%(dot_git)s%(path_raw)s",
+        "https": r"https://%(domain)s%(port_colon)s/%(owner)s/%(groups_slash)s%(repo)s%(dot_git)s%(path_raw)s",
         "ssh": r"git@%(domain)s:%(port_slash)s%(owner)s/%(groups_slash)s%(repo)s%(dot_git)s%(path_raw)s",
-        "git": r"git://%(domain)s%(port)s/%(owner)s/%(groups_slash)s%(repo)s%(dot_git)s%(path_raw)s",
+        "git": r"git://%(domain)s%(port_colon)s/%(owner)s/%(groups_slash)s%(repo)s%(dot_git)s%(path_raw)s",
     }
     SKIP_DOMAINS = (
         "github.com",
@@ -37,6 +37,7 @@ class GitLabPlatform(BasePlatform):
     @staticmethod
     def clean_data(data):
         data = BasePlatform.clean_data(data)
+        data["port"] = data["port"].lstrip(":")
         if data["path_raw"].startswith("/blob/"):
             data["path"] = data["path_raw"][len("/blob/") :]
         if data["path_raw"].startswith("/-/blob/"):
