@@ -27,7 +27,8 @@ def parse(url, check_domain=True):
     parsed_info["owner"] = ""
 
     # Defaults to all attributes
-    map(parsed_info.setdefault, SUPPORTED_ATTRIBUTES)
+    for attribute in SUPPORTED_ATTRIBUTES:
+        parsed_info.setdefault(attribute)
 
     for name, platform in PLATFORMS:
         for protocol, regex in platform.COMPILED_PATTERNS.items():

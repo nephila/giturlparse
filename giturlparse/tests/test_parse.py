@@ -933,6 +933,18 @@ class UrlParseTestCase(unittest.TestCase):
         p = parse(url)
         self.assertFalse(p.valid)
 
+    def test_missing_attributes(self):
+        p = parse("git@github.com:Org/Repo.git")
+        self.assertIsNone(p.username)
+        self.assertIsNone(p.access_token)
+
+        p = parse("not a git url")
+        self.assertFalse(p.valid)
+        for attribute in ("platform", "host", "resource", "protocol", "repo", "name", "username", "access_token"):
+            with self.subTest(attribute=attribute):
+                self.assertIsNone(getattr(p, attribute))
+        self.assertEqual((p.owner, p.user, p.port, p.groups), ("", "", "", []))
+
     def test_invalid_urls(self):
         for _problem, url in INVALID_PARSE_URLS:
             self._test_invalid(url)
