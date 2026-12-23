@@ -925,6 +925,22 @@ class UrlParseTestCase(unittest.TestCase):
             attr_v = getattr(p, k)
             self.assertEqual(attr_v, v, f"[{url}] Property '{k}' should be '{v}' but is '{attr_v}'")
 
+    def test_bitbucket_variants(self):
+        for prefix in (
+            "https://bitbucket.org/",
+            "https://Org@bitbucket.org/",
+            "git@bitbucket.org:",
+            "git@bitbucket.org/",
+            "ssh://git@bitbucket.org/",
+        ):
+            for suffix in ("", "/", ".git", ".git/"):
+                url = f"{prefix}Org/Repo{suffix}"
+                with self.subTest(url=url):
+                    p = parse(url)
+                    self.assertEqual((p.platform, p.host), ("bitbucket", "bitbucket.org"))
+                    self.assertEqual((p.owner, p.repo), ("Org", "Repo"))
+                    self.assertEqual(p.url2ssh, "git@bitbucket.org:Org/Repo.git")
+
     def test_valid_urls(self):
         for _test_type, data in VALID_PARSE_URLS:
             self._test_valid(*data)

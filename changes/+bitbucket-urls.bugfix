@@ -1,0 +1,1 @@
+Fix Bitbucket URLs with a trailing slash, and ``ssh://git@bitbucket.org/`` URLs being detected as gitlab.
