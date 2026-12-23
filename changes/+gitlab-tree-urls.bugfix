@@ -1,0 +1,1 @@
+Fix GitLab ``/tree/<branch>`` URLs without ``/-/`` being parsed as a repository named after the branch.
