@@ -918,6 +918,19 @@ INVALID_PARSE_URLS = (
 
 # Here's our "unit tests".
 class UrlParseTestCase(unittest.TestCase):
+    def test_host_case(self):
+        for url, platform in (
+            ("https://GitHub.com/Org/Repo", "github"),
+            ("git@GitHub.com:Org/Repo.git", "github"),
+            ("https://BitBucket.org/Org/Repo", "bitbucket"),
+            ("git@Git.Assembla.com:Repo.git", "assembla"),
+        ):
+            with self.subTest(url=url):
+                p = parse(url)
+                self.assertEqual(p.platform, platform)
+                self.assertIn(p.host, url)
+        self.assertFalse(parse("https://GitHub.com/Org").valid)
+
     def _test_valid(self, url, expected):
         p = parse(url)
         self.assertTrue(p.valid, "%s is not a valid URL" % url)
