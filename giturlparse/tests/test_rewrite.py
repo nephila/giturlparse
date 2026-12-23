@@ -95,6 +95,24 @@ class UrlRewriteTestCase(unittest.TestCase):
         for data in REWRITE_URLS:
             self._test_rewrite(*data)
 
+    def test_port(self):
+        for source, protocol in (
+            ("https://host.org:8443/Org/Repo.git", "https"),
+            ("git://host.org:9999/Org/Repo.git", "git"),
+            ("git@host.org:9999/Org/Repo.git", "ssh"),
+        ):
+            with self.subTest(source=source):
+                parsed = parse(source)
+                self.assertIn(parsed.port, ("8443", "9999"))
+                self.assertEqual(parsed.normalized, source)
+                rewritten = {
+                    "https": "https://host.org/Org/Repo.git",
+                    "git": "git://host.org/Org/Repo.git",
+                    "ssh": "git@host.org:Org/Repo.git",
+                }
+                rewritten[protocol] = source
+                self.assertEqual(parsed.urls, rewritten)
+
     def _test_rewrite_components(self, field, data):
         parsed = parse(data["source"])
         setattr(parsed, field, data["value"])

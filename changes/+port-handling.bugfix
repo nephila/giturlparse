@@ -1,0 +1,1 @@
+Fix ``port`` including the colon for https URLs, and https / git URLs with a port being formatted without it or without the colon. The port is no longer carried over when rewriting to another protocol.

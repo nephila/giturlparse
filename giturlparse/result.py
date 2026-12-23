@@ -88,7 +88,10 @@ class GitUrlParsed:
     def format(self, protocol):  # noqa : A0003
         """Reformat URL to protocol."""
         items = copy(self._parsed)
-        items["port_slash"] = "%s/" % self.port if self.port else ""
+        # A port only applies to the protocol it was given for
+        port = self.port if protocol == self.protocol else ""
+        items["port_slash"] = "%s/" % port if port else ""
+        items["port_colon"] = ":%s" % port if port else ""
         items["groups_slash"] = "%s/" % self.groups_path if self.groups_path else ""
         items["dot_git"] = "" if items["repo"].endswith(".git") else ".git"
         return self._platform_obj.FORMATS[protocol] % items
