@@ -105,6 +105,16 @@ class UrlRewriteTestCase(unittest.TestCase):
         for field, data in REWRITE_COMPONENTS.items():
             self._test_rewrite_components(field, data)
 
+    def test_generic_repo_name(self):
+        for prefix in ("git@host.org:", "http://host.org/", "https://host.org/", "git://host.org/"):
+            for suffix in ("", "/", ".git", ".git/"):
+                source = f"{prefix}project{suffix}"
+                with self.subTest(source=source):
+                    parsed = parse(source)
+                    self.assertEqual(parsed.platform, "base")
+                    self.assertEqual((parsed.repo, parsed.name), ("project", "project"))
+                    self.assertEqual(parsed.normalized, f"{prefix}project.git")
+
     def test_generic_http_normalized(self):
         for domain in ("git.example.org", "git.example.org:8080"):
             for repo in ("project", "project.git", "Org/project.git"):
