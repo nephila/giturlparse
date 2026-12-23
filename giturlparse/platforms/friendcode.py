@@ -6,7 +6,7 @@ class FriendCodePlatform(BasePlatform):
     PATTERNS = {
         "https": (
             r"(?P<protocols>(git\+)?(?P<protocol>https))://(?P<domain>.+?)/"
-            r"(?P<pathname>(?P<owner>.+)@user/(?P<repo>.+)).git"
+            r"(?P<pathname>(?P<owner>.+)@user/(?P<repo>.+?))(?:\.git)?/?$"
         ),
     }
     FORMATS = {
