@@ -101,21 +101,26 @@ class GitUrlParsed:
     ##
     # Rewriting
     ##
+    def _format_or_none(self, protocol):
+        if protocol not in self._platform_obj.FORMATS:
+            return None
+        return self.format(protocol)
+
     @property
     def url2ssh(self):
-        return self.format("ssh")
+        return self._format_or_none("ssh")
 
     @property
     def url2http(self):
-        return self.format("http")
+        return self._format_or_none("http")
 
     @property
     def url2https(self):
-        return self.format("https")
+        return self._format_or_none("https")
 
     @property
     def url2git(self):
-        return self.format("git")
+        return self._format_or_none("git")
 
     # All supported Urls for a repo
     @property

@@ -101,6 +101,14 @@ class UrlRewriteTestCase(unittest.TestCase):
         self.assertTrue(parsed.valid, f"Invalid Url: {data['source']}")
         return self.assertEqual(parsed.url, data["expected"])
 
+    def test_unsupported_protocol(self):
+        parsed = parse("git@github.com:Org/Repo.git")
+        self.assertIsNone(parsed.url2http)
+        self.assertEqual(parsed.url2https, "https://github.com/Org/Repo.git")
+        self.assertIsNone(parse("git@bitbucket.org:Org/Repo.git").url2git)
+        self.assertIsNone(parse("git@git.assembla.com:Repo.git").url2https)
+        self.assertIsNone(parse("https://friendco.de/Aaron@user/repo.git").url2ssh)
+
     def test_rewrite_components(self):
         for field, data in REWRITE_COMPONENTS.items():
             self._test_rewrite_components(field, data)
