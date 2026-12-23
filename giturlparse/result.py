@@ -73,7 +73,7 @@ class GitUrlParsed:
 
     @property
     def user(self):
-        if hasattr(self, "_user"):
+        if self._user is not None:
             return self._user
 
         return self.owner

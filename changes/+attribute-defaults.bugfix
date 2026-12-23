@@ -1,0 +1,1 @@
+Fix ``AttributeError`` when accessing documented attributes that the URL does not contain, or ``host``, ``repo`` or ``protocol`` of an invalid URL.
