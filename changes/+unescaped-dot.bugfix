@@ -1,0 +1,1 @@
+Fix Assembla and FriendCode repository names being cut off when they contain ``git``.

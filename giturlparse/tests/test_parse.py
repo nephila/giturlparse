@@ -937,6 +937,19 @@ class UrlParseTestCase(unittest.TestCase):
         for _problem, url in INVALID_PARSE_URLS:
             self._test_invalid(url)
 
+    def test_git_in_repo_name(self):
+        for prefix, platform in (
+            ("git@git.assembla.com:", "assembla"),
+            ("git://git.assembla.com/", "assembla"),
+            ("https://friendco.de/Aaron@user/", "friendcode"),
+        ):
+            for repo in ("repo", "my-digits", "legit.tools"):
+                for suffix in ("", "/", ".git", ".git/"):
+                    url = f"{prefix}{repo}{suffix}"
+                    with self.subTest(url=url):
+                        p = parse(url)
+                        self.assertEqual((p.platform, p.repo), (platform, repo))
+
 
 # Test Suite
 suite = unittest.TestLoader().loadTestsFromTestCase(UrlParseTestCase)
