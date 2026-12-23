@@ -929,6 +929,15 @@ class UrlParseTestCase(unittest.TestCase):
         for _test_type, data in VALID_PARSE_URLS:
             self._test_valid(*data)
 
+    def test_gitlab_tree(self):
+        for prefix in ("https://gitlab.com/", "git@gitlab.com:", "git://gitlab.com/"):
+            for marker in ("/tree/", "/-/tree/"):
+                url = f"{prefix}Org/Group/Repo{marker}feature/x"
+                with self.subTest(url=url):
+                    p = parse(url)
+                    self.assertEqual((p.owner, p.groups, p.repo), ("Org", ["Group"], "Repo"))
+                    self.assertEqual((p.branch, p.path), ("feature/x", ""))
+
     def _test_invalid(self, url):
         p = parse(url)
         self.assertFalse(p.valid)
