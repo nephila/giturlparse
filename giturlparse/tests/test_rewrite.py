@@ -47,6 +47,12 @@ REWRITE_URLS = (
     ("git@host.org:9999/Org/Repo.git", "ssh", "git@host.org:9999/Org/Repo.git"),
     ("git@host.org:Org/Repo.git", "https", "https://host.org/Org/Repo.git"),
     ("git@host.org:9999/Org/Repo.git", "https", "https://host.org/Org/Repo.git"),
+    ("git@example.com:123org/repo.git", "ssh", "git@example.com:123org/repo.git"),
+    ("git@example.com:123org/repo.git", "https", "https://example.com/123org/repo.git"),
+    ("git@example.com:123org/repo.git", "git", "git://example.com/123org/repo.git"),
+    ("git@example.com:123/repo.git", "ssh", "git@example.com:123/repo.git"),
+    ("git@example.com:123/repo.git", "https", "https://example.com/123/repo.git"),
+    ("git@example.com:123/repo.git", "git", "git://example.com/123/repo.git"),
     # Gitlab HTTPS
     ("https://host.org/Org/Repo.git", "ssh", "git@host.org:Org/Repo.git"),
     ("https://host.org/Org/Repo.git", "https", "https://host.org/Org/Repo.git"),
@@ -142,6 +148,17 @@ class UrlRewriteTestCase(unittest.TestCase):
                 parsed.name = "new-project"
                 self.assertEqual(parsed.url, "http://git.example.org/new-project.git")
                 self.assertEqual(parsed.normalized, parsed.url)
+
+    def test_ssh_numeric_owner_urls(self):
+        parsed = parse("git@example.com:123org/repo.git")
+        self.assertEqual(
+            parsed.urls,
+            {
+                "https": "https://example.com/123org/repo.git",
+                "ssh": "git@example.com:123org/repo.git",
+                "git": "git://example.com/123org/repo.git",
+            },
+        )
 
 
 # Test Suite
